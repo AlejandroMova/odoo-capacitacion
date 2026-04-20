@@ -221,6 +221,38 @@
     cursor: pointer;
   }
   .video-link:hover { background: var(--accent); color: white; }
+  /* ── BRANCH SPLIT ── */
+  .branch-split {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    max-width: 720px;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .branch-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    max-width: 340px;
+  }
+  .branch-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 8px;
+    background: var(--primary-light);
+    border: 1px solid var(--primary);
+    border-radius: 100px;
+    padding: 3px 12px;
+  }
+  .branch-col .connector::after {
+    border-top-color: var(--primary);
+  }
+
   /* ── DOWNLOADS ── */
   .downloads-banner {
     margin-top: 36px;
@@ -328,15 +360,12 @@
 <div class="tabs-wrapper">
   <button class="tab-btn active" onclick="switchTab('almacen', this)">
     <span class="tab-label">📦 Flujo Almacén</span>
-    <span class="tab-sub">Tutoriales 1, 3, 4, 7–12</span>
   </button>
   <button class="tab-btn" onclick="switchTab('compras', this)">
     <span class="tab-label">🛒 Flujo Compras</span>
-    <span class="tab-sub">Tutoriales 2, 6</span>
   </button>
   <button class="tab-btn" onclick="switchTab('admin', this)">
     <span class="tab-label">💳 Flujo Administración</span>
-    <span class="tab-sub">Tutoriales 5, 13</span>
   </button>
 </div>
 
@@ -347,33 +376,16 @@
     <div class="pill">Inicio</div>
     <div class="connector"></div>
 
-    <!-- T1 -->
-    <div class="node">
-      <div class="node-header">
-        <span class="tut-badge">Tutorial 1</span>
-        <span class="node-title">Escaneo de Productos</span>
-      </div>
-      <div class="node-body">
-        <span class="module-pill">Inventario</span>
-        <p class="node-desc">Escanear productos en almacén y cargar el inventario físico a Odoo para mantener el stock actualizado.</p>
-        <a class="video-link" href="https://drive.google.com/file/d/1NdIoetFhBRR5-1JE5LRYNEK3WUhROcPs/view?usp=drive_link" target="_blank">
-          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          Ver tutorial
-        </a>
-      </div>
-    </div>
-    <div class="connector"></div>
-
     <!-- T3 -->
     <div class="node">
       <div class="node-header">
-        <span class="tut-badge">Tutorial 3</span>
+        <span class="tut-badge">Tutorial 1</span>
         <span class="node-title">Recibo en Almacén</span>
       </div>
       <div class="node-body">
         <span class="module-pill">Inventario / Compras</span>
         <p class="node-desc">Recibir inventario contra la Orden de Compra. Validar cantidades y confirmar la recepción en Odoo.</p>
-        <a class="video-link" href="https://drive.google.com/file/d/1g3jchNDxJin6CnR_JKASqW3hrW5Yvb3j/view?usp=drive_link" target="_blank">
+        <a class="video-link" href="https://drive.google.com/file/d/1BTlEKahQT2PeOMU75s-4tPlKpKb0csUQ/view?usp=drive_link" target="_blank">
           <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           Ver tutorial
         </a>
@@ -384,31 +396,97 @@
     <!-- T4 -->
     <div class="node">
       <div class="node-header">
-        <span class="tut-badge">Tutorial 4</span>
+        <span class="tut-badge">Tutorial 2</span>
         <span class="node-title">Traspasos entre Almacenes</span>
       </div>
       <div class="node-body">
         <span class="module-pill">Inventario</span>
         <p class="node-desc">Mover producto desde Recibo → Producción → Inventario General. Incluye devoluciones y mermas.</p>
-        <a class="video-link" href="https://drive.google.com/file/d/1Ms63FT7i34v6iEqbKX7QvjxCm1NOjOV0/view?usp=drive_link" target="_blank">
+        <a class="video-link" href="https://drive.google.com/file/d/1k0Bp8K-tM0W9iA7tByOiRQOZV0eHk-AG/view?usp=drive_link" target="_blank">
           <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           Ver tutorial
         </a>
       </div>
     </div>
     <div class="connector"></div>
+
+    <!-- BRANCH PAIR: T8 (Rama A) + T11→T12 (Rama B) -->
+    <div class="branch-split" id="branchSplit">
+
+      <!-- Rama A -->
+      <div class="branch-col" id="branchA">
+        <div class="branch-label">Rama A · Surtido</div>
+        <div class="node">
+          <div class="node-header">
+            <span class="tut-badge">Tutorial 3</span>
+            <span class="node-title">Surtido de Productos</span>
+          </div>
+          <div class="node-body">
+            <span class="module-pill">Inventario / Ventas</span>
+            <p class="node-desc">Consultar pedido asignado y recoger los productos del almacén. El inventario se descuenta automáticamente al surtir.</p>
+            <a class="video-link" href="https://drive.google.com/file/d/1JiE3uiGm21jTRgVIr-CX13mMzLZ5QhFM/view?usp=drive_link" target="_blank">
+              <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Ver tutorial
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rama B -->
+      <div class="branch-col" id="branchB">
+        <div class="branch-label">Rama B · Producción</div>
+        <div class="node">
+          <div class="node-header">
+            <span class="tut-badge">Tutorial 4</span>
+            <span class="node-title">Producción – Print on Demand</span>
+          </div>
+          <div class="node-body">
+            <span class="module-pill">Manufactura</span>
+            <p class="node-desc">Crear orden de producción, ejecutar impresión y cerrar la orden. La materia prima sale y el SKU terminado entra a inventario.</p>
+            <a class="video-link" href="https://drive.google.com/file/d/18_USYo63KAIlZVeAae9lt7Jsd-iBxp54/view?usp=drive_link" target="_blank">
+              <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Ver tutorial
+            </a>
+          </div>
+        </div>
+        <div class="connector" style="background:var(--primary);"></div>
+        <div class="node">
+          <div class="node-header">
+            <span class="tut-badge">Tutorial 5</span>
+            <span class="node-title">Bill of Materials (BoM)</span>
+          </div>
+          <div class="node-body">
+            <span class="module-pill">Manufactura</span>
+            <p class="node-desc">Revisar las listas de materiales existentes y vincularlas correctamente con las órdenes de producción.</p>
+            <a class="video-link" href="https://drive.google.com/file/d/18_USYo63KAIlZVeAae9lt7Jsd-iBxp54/view?usp=drive_link" target="_blank">
+              <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Ver tutorial
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SVG merge connector drawn by JS -->
+    <div id="mergeConnectorWrap" style="width:100%;max-width:720px;position:relative;margin:0 auto;">
+      <svg id="mergeSvg" style="width:100%;display:block;overflow:visible;" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+
+    <div class="connector"></div>
+
 
     <!-- T7 PAIR -->
     <div class="node-pair">
       <div class="node">
         <div class="node-header">
-          <span class="tut-badge">Tutorial 7</span>
+          <span class="tut-badge">Tutorial 6</span>
           <span class="node-title">Recepción de Pedidos – Admin</span>
         </div>
         <div class="node-body">
           <span class="module-pill">Ventas / Inventario</span>
           <p class="node-desc">Vista del administrador: pedidos entrantes de MercadoLibre, Amazon y Marketsync. Asignación a almacenistas.</p>
-          <a class="video-link" href="https://drive.google.com/file/d/1qqBhepiZvzXSEtweyW8zz5ArpiJ0XDZS/view?usp=drive_link" target="_blank">
+          <a class="video-link" href="https://drive.google.com/file/d/1l99OrJV-S4AAWoFgLIHJBWnFcXpFcpkQ/view?usp=drive_link" target="_blank">
             <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             Ver tutorial
           </a>
@@ -416,34 +494,17 @@
       </div>
       <div class="node">
         <div class="node-header">
-          <span class="tut-badge">Tutorial 7</span>
+          <span class="tut-badge">Tutorial 6</span>
           <span class="node-title">Recepción de Pedidos – Pickers</span>
         </div>
         <div class="node-body">
           <span class="module-pill">Ventas / Inventario</span>
           <p class="node-desc">Vista del almacenista: cómo ver los pedidos asignados y preparar el surtido desde Odoo.</p>
-          <a class="video-link" href="https://drive.google.com/file/d/1dBT2II_C6QNCIhkX2CC3qUQZQIE3bPSW/view?usp=drive_link" target="_blank">
+          <a class="video-link" href="https://drive.google.com/file/d/1JiE3uiGm21jTRgVIr-CX13mMzLZ5QhFM/view?usp=drive_link" target="_blank">
             <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             Ver tutorial
           </a>
         </div>
-      </div>
-    </div>
-    <div class="connector"></div>
-
-    <!-- T8 -->
-    <div class="node">
-      <div class="node-header">
-        <span class="tut-badge">Tutorial 8</span>
-        <span class="node-title">Surtido de Productos</span>
-      </div>
-      <div class="node-body">
-        <span class="module-pill">Inventario / Ventas</span>
-        <p class="node-desc">Consultar pedido asignado y recoger los productos del almacén. El inventario se descuenta automáticamente al surtir.</p>
-        <a class="video-link" href="https://drive.google.com/file/d/1dBT2II_C6QNCIhkX2CC3qUQZQIE3bPSW/view?usp=drive_link" target="_blank">
-          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          Ver tutorial
-        </a>
       </div>
     </div>
     <div class="connector"></div>
@@ -451,13 +512,13 @@
     <!-- T9 -->
     <div class="node">
       <div class="node-header">
-        <span class="tut-badge">Tutorial 9</span>
+        <span class="tut-badge">Tutorial 7</span>
         <span class="node-title">Empaque, Guía y Escaneo</span>
       </div>
       <div class="node-body">
         <span class="module-pill">Ventas / Envíos</span>
         <p class="node-desc">Generar guía de envío. Al escanear el paquete con la guía, se genera la venta automáticamente en Odoo.</p>
-        <a class="video-link" href="https://drive.google.com/file/d/1t54CoLHEYc5rsTOzZRvfP6j5oDoE2aZ0/view?usp=drive_link" target="_blank">
+        <a class="video-link" href="https://drive.google.com/file/d/1YrEYotEp2aQ5Da4sq3x0csAyvfPTV3o2/view?usp=drive_link" target="_blank">
           <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           Ver tutorial
         </a>
@@ -468,47 +529,13 @@
     <!-- T10 -->
     <div class="node">
       <div class="node-header">
-        <span class="tut-badge">Tutorial 10</span>
+        <span class="tut-badge">Tutorial 8</span>
         <span class="node-title">Auditoría de Inventario</span>
       </div>
       <div class="node-body">
         <span class="module-pill">Inventario</span>
         <p class="node-desc">Escanear productos, comparar existencias físicas contra Odoo y ajustar las diferencias encontradas.</p>
-        <a class="video-link" href="https://drive.google.com/file/d/1NdIoetFhBRR5-1JE5LRYNEK3WUhROcPs/view?usp=drive_link" target="_blank">
-          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          Ver tutorial
-        </a>
-      </div>
-    </div>
-    <div class="connector"></div>
-
-    <!-- T11 -->
-    <div class="node">
-      <div class="node-header">
-        <span class="tut-badge">Tutorial 11</span>
-        <span class="node-title">Producción – Print on Demand</span>
-      </div>
-      <div class="node-body">
-        <span class="module-pill">Manufactura</span>
-        <p class="node-desc">Crear orden de producción, ejecutar impresión y cerrar la orden. La materia prima sale y el SKU terminado entra a inventario.</p>
-        <a class="video-link" href="https://drive.google.com/file/d/1Mk2q7dfJ9tvR-anckVnbe0p6-C2tr11B/view?usp=drive_link" target="_blank">
-          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          Ver tutorial
-        </a>
-      </div>
-    </div>
-    <div class="connector"></div>
-
-    <!-- T12 -->
-    <div class="node">
-      <div class="node-header">
-        <span class="tut-badge">Tutorial 12</span>
-        <span class="node-title">Bill of Materials (BoM)</span>
-      </div>
-      <div class="node-body">
-        <span class="module-pill">Manufactura</span>
-        <p class="node-desc">Revisar las listas de materiales existentes y vincularlas correctamente con las órdenes de producción.</p>
-        <a class="video-link" href="https://drive.google.com/file/d/1Mk2q7dfJ9tvR-anckVnbe0p6-C2tr11B/view?usp=drive_link" target="_blank">
+        <a class="video-link" href="https://drive.google.com/file/d/10o50zMI1NLIaIiUw0Tn0HXySJGb04IHN/view?usp=drive_link" target="_blank">
           <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           Ver tutorial
         </a>
@@ -525,11 +552,11 @@
         ¡Descarga los archivos aquí!
       </div>
       <div class="downloads-list">
-        <a class="download-item" href="https://drive.google.com/file/d/18CZDWRnxHoPtLoVXc2SSf01c1fkicEpI/view?usp=drive_link" target="_blank">
+        <a class="download-item" href="https://drive.google.com/file/d/17GY4d2hrT3TyikpQUu3vtI-HnEE6wdvN/view?usp=drive_link" target="_blank">
           <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Escaner Inventario
         </a>
-        <a class="download-item" href="https://drive.google.com/file/d/1SIGzhKJsK4iIThG6_f-S-4A6YkTopv1V/view?usp=drive_link" target="_blank">
+        <a class="download-item" href="https://drive.google.com/file/d/1P3VxIbjSXWtBLaOlFh12MdGw28rJGM93/view?usp=drive_link" target="_blank">
           <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Escaner Recepción
         </a>
@@ -569,13 +596,13 @@
     <!-- T2 -->
     <div class="node">
       <div class="node-header">
-        <span class="tut-badge">Tutorial 2</span>
+        <span class="tut-badge">Tutorial 1</span>
         <span class="node-title">Orden de Compra en Odoo</span>
       </div>
       <div class="node-body">
         <span class="module-pill">Compras</span>
         <p class="node-desc">Crear, aprobar y dar seguimiento a una Orden de Compra en Odoo desde inicio hasta confirmación con el proveedor.</p>
-        <a class="video-link" href="https://drive.google.com/file/d/1OknQtG7o1hOj5qJYooB8Q_OKU1uhFb3J/view?usp=drive_link" target="_blank">
+        <a class="video-link" href="https://drive.google.com/file/d/1AU51xcRBYysApCWmXz7XIF2aoSHqSR6_/view?usp=drive_link" target="_blank">
           <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           Ver tutorial
         </a>
@@ -586,13 +613,13 @@
     <!-- T6 -->
     <div class="node">
       <div class="node-header">
-        <span class="tut-badge">Tutorial 6</span>
+        <span class="tut-badge">Tutorial 2</span>
         <span class="node-title">Carga de Catálogo de Proveedores</span>
       </div>
       <div class="node-body">
         <span class="module-pill">Compras</span>
         <p class="node-desc">Importar los proveedores principales al sistema y aprender a agregar nuevos proveedores correctamente.</p>
-        <a class="video-link" href="https://drive.google.com/file/d/1WsqC7lOhkPsaLpWO8ervWugA60RQaLUR/view?usp=drive_link" target="_blank">
+        <a class="video-link" href="https://drive.google.com/file/d/1n25y-7UMbGNkmPbivVSkOtCMvcIbRV3j/view?usp=drive_link" target="_blank">
           <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           Ver tutorial
         </a>
@@ -609,7 +636,7 @@
         ¡Descarga los archivos aquí!
       </div>
       <div class="downloads-list">
-        <a class="download-item" href="https://docs.google.com/spreadsheets/d/1oQBbd8lb2och-CJ3w31H_bywpgW1uV31/edit?usp=drive_link&ouid=100167461728608786370&rtpof=true&sd=true" target="_blank">
+        <a class="download-item" href="https://docs.google.com/spreadsheets/d/1nkay-_6L8Zw6A1ne7NVPVYflPseEsCZQ/edit?usp=drive_link&ouid=112705271058214145858&rtpof=true&sd=true" target="_blank">
           <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Plantilla Proveedores
         </a>
@@ -649,13 +676,13 @@
     <!-- T5 -->
     <div class="node">
       <div class="node-header">
-        <span class="tut-badge">Tutorial 5</span>
+        <span class="tut-badge">Tutorial 1</span>
         <span class="node-title">Cuentas por Pagar y OC Pagada</span>
       </div>
       <div class="node-body">
         <span class="module-pill">Contabilidad / Compras</span>
         <p class="node-desc">Flujo Procure-to-Pay completo: registrar la factura del proveedor y marcar la Orden de Compra como pagada.</p>
-        <a class="video-link" href="https://drive.google.com/file/d/1g19I8MCAoXBoSel8707oVYoRTGFJVyHZ/view?usp=drive_link" target="_blank">
+        <a class="video-link" href="https://drive.google.com/file/d/1KhQeAXogdb_m6UiAkj0ZWS1uV0hjAATO/view?usp=drive_link" target="_blank">
           <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           Ver tutorial
         </a>
@@ -666,13 +693,13 @@
     <!-- T13 -->
     <div class="node">
       <div class="node-header">
-        <span class="tut-badge">Tutorial 13</span>
+        <span class="tut-badge">Tutorial 2</span>
         <span class="node-title">Conciliación y Pagos a Proveedores</span>
       </div>
       <div class="node-body">
         <span class="module-pill">Contabilidad</span>
         <p class="node-desc">Revisión de facturas pendientes, registro de pagos y conciliación contable con proveedores en Odoo.</p>
-        <a class="video-link" href="https://drive.google.com/file/d/1g19I8MCAoXBoSel8707oVYoRTGFJVyHZ/view?usp=drive_link" target="_blank">
+        <a class="video-link" href="https://drive.google.com/file/d/1KhQeAXogdb_m6UiAkj0ZWS1uV0hjAATO/view?usp=drive_link" target="_blank">
           <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           Ver tutorial
         </a>
@@ -693,7 +720,53 @@
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('panel-' + id).classList.add('active');
     btn.classList.add('active');
+    if (id === 'almacen') drawMerge();
   }
+
+  function drawMerge() {
+    const svg = document.getElementById('mergeSvg');
+    const wrap = document.getElementById('mergeConnectorWrap');
+    const colA = document.getElementById('branchA');
+    const colB = document.getElementById('branchB');
+    if (!svg || !colA || !colB) return;
+
+    const wrapRect = wrap.getBoundingClientRect();
+    const aRect = colA.getBoundingClientRect();
+    const bRect = colB.getBoundingClientRect();
+
+    // Bottom center of each column relative to wrap
+    const ax = aRect.left + aRect.width / 2 - wrapRect.left;
+    const ay = aRect.bottom - wrapRect.top;
+    const bx = bRect.left + bRect.width / 2 - wrapRect.left;
+    const by = bRect.bottom - wrapRect.top;
+
+    // Meeting point: center x, below the taller column
+    const mx = (ax + bx) / 2;
+    const my = Math.max(ay, by) + 20;
+    const svgH = my + 10;
+
+    svg.setAttribute('height', svgH);
+    svg.setAttribute('viewBox', `0 0 ${wrapRect.width} ${svgH}`);
+
+    const color = '#875a7b';
+    const stroke = `stroke="${color}" stroke-width="3" fill="none"`;
+
+    svg.innerHTML = `
+      <!-- Line from A down to meeting y -->
+      <line x1="${ax}" y1="${ay}" x2="${ax}" y2="${my}" ${stroke}/>
+      <!-- Line from B down to meeting y -->
+      <line x1="${bx}" y1="${by}" x2="${bx}" y2="${my}" ${stroke}/>
+      <!-- Horizontal line connecting A and B at meeting y -->
+      <line x1="${ax}" y1="${my}" x2="${bx}" y2="${my}" ${stroke}/>
+      <!-- Arrow from center down -->
+      <line x1="${mx}" y1="${my}" x2="${mx}" y2="${svgH - 12}" ${stroke}/>
+      <polygon points="${mx - 8},${svgH - 12} ${mx + 8},${svgH - 12} ${mx},${svgH}" fill="${color}"/>
+    `;
+  }
+
+  // Draw on load and on resize
+  window.addEventListener('load', () => setTimeout(drawMerge, 100));
+  window.addEventListener('resize', drawMerge);
 </script>
 
 </body>
